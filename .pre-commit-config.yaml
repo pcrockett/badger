@@ -16,10 +16,10 @@ repos:
   # local tools assumed to be installed with mise, see mise.toml
   - repo: local
     hooks:
-      - id: actionlint
+      - id: jactionlint
         name: lint github actions files
         language: system
-        entry: actionlint
+        entry: jactionlint
         types:
           - yaml
         files: ^\.github/workflows/
@@ -27,8 +27,9 @@ repos:
         name: lint shell scripts
         entry: shellcheck
         language: system
-        types:
+        types_or:
           - shell
+          - bash
       - id: shfmt
         name: autoformat shell scripts
         entry: shfmt
@@ -62,3 +63,16 @@ repos:
         language: system
         types:
           - rust
+      - id: dprint
+        name: autoformat markdown files
+        entry: dprint fmt
+        language: system
+        types:
+          - markdown
+      - id: zizmor
+        name: audit workflows
+        entry: zizmor . --fix=all
+        language: system
+        types:
+          - yaml
+        files: ^\.github/workflows/

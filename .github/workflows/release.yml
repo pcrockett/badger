@@ -11,10 +11,15 @@ env:
   RUSTFLAGS: "-Dwarnings"
   TARGETS_TO_BUILD: x86_64-unknown-linux-musl
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
 
   lint-test:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: write
 
@@ -24,18 +29,16 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
-        with:
-          path: ~/.cache/pre-commit
-          key: pre-commit-hooks|${{ hashFiles('.pre-commit-config.yaml', 'mise.toml') }}
-
       - uses: jdx/mise-action@236a21c3b91f5db6d4e174b348674a0f0caac06d  # v5.2.9
+        with:
+          cache: false
       - run: just lint
       - run: just test
       - name: Build and release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          set -o pipefail
           version="$(./target/x86_64-unknown-linux-musl/release/badger --version | cut -d" " -f2)"
           if [ "${version}" == "" ]; then
             echo "error determining version"
