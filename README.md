@@ -27,7 +27,8 @@ support for other platforms are welcome.
 
 ## starship
 
-Display a notification badge in your terminal prompt via [starship](https://starship.rs/):
+Display a notification badge in your terminal prompt via
+[starship](https://starship.rs/):
 
 ```toml
 # ~/.config/starship/starship.toml
@@ -43,6 +44,14 @@ shell = ['sh']
 _On my old laptop from 2008 this adds about 4ms to the prompt time._
 
 ## install
+
+**With [mise](https://mise.jdx.dev/):**
+
+```bash
+mise use --global github:pcrockett/badger@latest
+```
+
+**Manually:**
 
 1. Download the executable from [releases](https://github.com/pcrockett/badger/releases)
 2. `mv badger-x86_64-unknown-linux-musl badger && chmod +x badger`
